@@ -237,16 +237,6 @@ button:active,
     background: #5c4f18;
 }
 
-.axis-action-btn.axis-stop {
-    background: #5c2c25;
-    border-color: #c1503f;
-    color: #ffe0da;
-}
-
-.axis-action-btn.axis-stop:hover {
-    background: #7a3a2f;
-}
-
 /* Position value: right-aligned so it lines up with the Speed number below */
 .jog-table td.axis-value {
     font-family: 'Consolas', 'Courier New', monospace;
@@ -258,23 +248,34 @@ button:active,
     text-overflow: ellipsis;
 }
 
-/* Per-axis speed (Manual tab), directly under the position value */
-.jog-table .axis-speed-label {
-    text-align: left;
-    padding-left: 6px;
+/* Per-axis speed (Manual tab) */
+/* Speed sits next to Reset: small label on the left, field fills the rest */
+.axis-speed-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;  /* label left, field at the right edge under "-" */
+    gap: 0.5rem;
+}
+
+.axis-speed-label {
+    flex-shrink: 0;
+    padding-left: 2px;
     font-size: calc(var(--ctrl-font) * 0.95);
     color: var(--text-dim);
 }
 
 .axis-speed {
-    width: 100%;
+    /* compact: room for "100" plus the up/down arrows */
+    flex: 0 1 5.5rem;
+    min-width: 0;
+    width: 5.5rem;
     box-sizing: border-box;
     background: #14161a;
     border: 1px solid var(--panel-border);
     border-radius: 4px;
     color: var(--text-main);
-    height: var(--row-h);
-    padding: 0 0.6rem;
+    height: calc(var(--row-h) * 0.85);
+    padding: 0 0.4rem;
     font-family: 'Consolas', 'Courier New', monospace;
     font-size: var(--ctrl-font);
     text-align: right;
@@ -412,22 +413,30 @@ button:disabled,
 }
 
 .settings-field {
+    /* label and field on one row, like Speed on the Manual page */
     display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     font-size: 0.85rem;
     color: var(--text-dim);
 }
 
 .settings-field input {
+    /* compact: room for a value like "12.75" plus the up/down arrows */
+    width: 8rem;
+    flex: 0 1 8rem;
+    min-width: 0;
     background: #14161a;
     border: 1px solid var(--panel-border);
     border-radius: 4px;
     color: var(--text-main);
-    height: var(--row-h);
-    padding: 0 0.6rem;
+    height: calc(var(--row-h) * 0.85);
+    padding: 0 0.4rem;
     font-family: 'Consolas', 'Courier New', monospace;
     font-size: var(--ctrl-font);
+    text-align: right;
 }
 
 .settings-field input:focus {

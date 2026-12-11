@@ -193,13 +193,13 @@ switch ($action) {
         $axis  = $in['axis'] ?? '';
         $act   = $in['act'] ?? '';
         $state = $in['state'] ?? '';
-        if (!in_array($axis, $validAxes, true) || !in_array($act, ['reset', 'stop'], true) || !is_bit($state)) {
+        if (!in_array($axis, $validAxes, true) || $act !== 'reset' || !is_bit($state)) {
             fail(400, 'Invalid parameters');
         }
         // A release (state 0) is always passed through: if the mode changed
         // while the button was held, blocking it would leave the output on.
         if ($state === '1') {
-            require_mode('0', 'Axis reset/stop only allowed in Manual mode');
+            require_mode('0', 'Axis reset only allowed in Manual mode');
         }
         echo bridge_or_fail('/axis_action', 'POST', ['axis' => $axis, 'action' => $act, 'state' => $state]);
         break;

@@ -24,7 +24,7 @@ function apiPost(action, params = {}) {
 }
 
 // ---------------------------------------------------------------
-// Hold-to-act buttons (jog, axis reset/stop, start/stop)
+// Hold-to-act buttons (jog, axis reset, start/stop/reset)
 // ---------------------------------------------------------------
 // Sends state=1 on press and state=0 on release. Guarantees:
 //   - a release is only sent if a press was sent (no stray releases)
@@ -420,7 +420,7 @@ Object.entries(speedInputs).forEach(([axis, input]) => {
 loadSpeeds();
 
 // ---------------------------------------------------------------
-// Per-axis Reset / Stop
+// Per-axis Reset
 // ---------------------------------------------------------------
 document.querySelectorAll('.axis-action-btn').forEach(btn => {
     const axis = btn.dataset.axis;
