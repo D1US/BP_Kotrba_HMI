@@ -1,0 +1,486 @@
+:root {
+    --bg: #1b1e22;
+    --panel-bg: #23272c;
+    --panel-border: #383e45;
+    --text-main: #e4e6e8;
+    --text-dim: #8a919a;
+    --accent: #e0a63e;
+    --accent2:#0099ff;
+    --accent-dim: #7a5f27;
+    --danger: #c1503f;
+    --gap: 1rem;
+    --edge: clamp(0.75rem, 3vh, 2.4rem);
+
+    /* Control panel size scale. Everything follows the screen height, so the
+       whole Manual tab fits on one page (720px-tall screens and up) and grows
+       back to comfortable sizes on bigger screens. */
+    --row-h: clamp(30px, 4.6vh, 46px);        /* height of every button / field */
+    --cell-pad: clamp(2px, 0.45vh, 5px);      /* vertical space between rows */
+    --axis-sep: clamp(6px, 1.4vh, 16px);      /* space between axis blocks */
+    --panel-pad: clamp(0.75rem, 2vh, 1.25rem);
+    --ctrl-font: clamp(0.78rem, 1.55vh, 0.95rem);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    padding: var(--edge);
+}
+
+h1, h2 {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin: 0 0 0.75rem 0;
+    color: var(--text-main);
+}
+
+h1 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--gap);
+    height: calc(100vh - (2 * var(--edge)));
+    height: calc(100dvh - (2 * var(--edge)));
+}
+
+/* LEFT: control panel */
+.control-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    padding: var(--panel-pad);
+    display: flex;
+    flex-direction: column;
+    gap: var(--axis-sep);
+    min-height: 0;
+    /* Safety net: on a very short screen the panel scrolls instead of
+       cutting off the bottom buttons (the page itself never scrolls). */
+    overflow-y: auto;
+}
+
+/* RIGHT: log + drop zone stacked */
+.right-column {
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+    gap: var(--gap);
+    min-height: 0;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Log viewer */
+#log-container {
+    flex: 1;
+    overflow-y: auto;
+    background: #14161a;
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    padding: 0.75rem;
+    min-height: 0;
+}
+
+#log-content {
+    margin: 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #d7dadd;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Buttons, general */
+button,
+.btn {
+    background: var(--panel-border);
+    color: var(--text-main);
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button:hover,
+.btn:hover {
+    background: #3a4048;
+}
+
+button:active,
+.btn:active {
+    background: #454c55;
+}
+
+.button-row {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.button-row button {
+    flex: 1;
+    margin-bottom: calc(var(--axis-sep) * 1.5);
+}
+
+.log-btn-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.log-btn-row button {
+    flex: 1;
+}
+
+/* Base size for ALL control-panel buttons; individual buttons adjust from
+   here with ".control-panel ..." rules so they actually take effect. */
+.control-panel button {
+    height: var(--row-h);
+    padding: 0 0.75rem;
+    font-size: var(--ctrl-font);
+    line-height: 1;
+}
+
+/* Manual tab: two equal columns */
+.jog-table {
+    /* cells have 4px side padding; pull the table out by that much so the
+       buttons line up with the Mode button's edges */
+    width: calc(100% + 8px);
+    margin: 0 -4px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.jog-table td {
+    padding: var(--cell-pad) 4px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.axis-toggle {
+    width: 100%;
+}
+
+.axis-toggle.active {
+    background: #1f4d33;
+    border-color: #3a9e63;
+    color: #d9f7e3;
+}
+
+.axis-toggle.active:hover {
+    background: #2c6b46;
+}
+
+.axis-action-btn {
+    width: 100%;
+}
+
+.control-panel .axis-action-btn {
+    font-size: calc(var(--ctrl-font) * 0.9);
+}
+
+/* Thin divider between the X, Y and Z blocks instead of a big empty gap */
+.jog-table tr.axis-block-end td {
+    padding-bottom: var(--axis-sep);
+    border-bottom: 1px solid var(--panel-border);
+}
+
+.jog-table tr.axis-block-end + tr td {
+    padding-top: var(--axis-sep);
+}
+
+.jog-table tr.axis-block-end:last-child td {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.axis-action-btn.axis-reset {
+    background: #4a3f12;
+    border-color: #f2c94c;
+    color: #fff6da;
+}
+
+.axis-action-btn.axis-reset:hover {
+    background: #5c4f18;
+}
+
+/* Position value: right-aligned so it lines up with the Speed number below */
+.jog-table td.axis-value {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: calc(var(--ctrl-font) * 1.15);
+    text-align: right;
+    padding-right: calc(4px + 0.6rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Per-axis speed (Manual tab) */
+/* Speed sits next to Reset: small label on the left, field fills the rest */
+.axis-speed-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;  /* label left, field at the right edge under "-" */
+    gap: 0.5rem;
+}
+
+.axis-speed-label {
+    flex-shrink: 0;
+    padding-left: 2px;
+    font-size: calc(var(--ctrl-font) * 0.95);
+    color: var(--text-dim);
+}
+
+.axis-speed {
+    /* compact: room for "100" plus the up/down arrows */
+    flex: 0 1 5.5rem;
+    min-width: 0;
+    width: 5.5rem;
+    box-sizing: border-box;
+    background: #14161a;
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    color: var(--text-main);
+    height: calc(var(--row-h) * 0.85);
+    padding: 0 0.4rem;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: var(--ctrl-font);
+    text-align: right;
+}
+
+.axis-speed:focus {
+    outline: none;
+    border-color: var(--accent2);
+}
+
+.axis-speed:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.jog-btn {
+    width: 100%;
+}
+
+.control-panel .jog-btn {
+    font-size: calc(var(--ctrl-font) * 1.4);
+}
+
+/* Hold-to-act buttons: stop long-press menus, text selection and
+   browser touch gestures from cancelling a hold on a tablet. */
+.jog-btn,
+.axis-action-btn,
+#start-btn,
+#stop-btn,
+#reset-btn {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+button:disabled,
+.btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+#start-btn {
+    background: #1f4d33;
+    border-color: #3a9e63;
+    color: #d9f7e3;
+}
+
+#start-btn:hover {
+    background: #2c6b46;
+}
+
+#stop-btn {
+    background: #5c2c25;
+    border-color: #c1503f;
+    color: #ffe0da;
+}
+
+#stop-btn:hover {
+    background: #7a3a2f;
+}
+
+#reset-btn {
+    background: #4a3f12;
+    border-color: #f2c94c;
+    color: #fff6da;
+}
+
+#reset-btn:hover {
+    background: #5c4f18;
+}
+
+#mode-btn {
+    background: var(--panel-border);
+    border-color: var(--panel-border);
+    color: var(--text-dim);
+    flex-shrink: 0;
+    height: calc(var(--row-h) * 1.15);
+}
+
+.control-panel #start-btn,
+.control-panel #stop-btn,
+.control-panel #reset-btn {
+    height: calc(var(--row-h) * 1.3);
+}
+
+#mode-btn.mode-auto {
+    background: #3a3420;
+    border-color: var(--accent);
+    color: #ffe9bd;
+}
+
+#mode-btn.mode-manual {
+    background: #1d3d47;
+    border-color: var(--accent2);
+    color: #55cff8;
+}
+
+/* Drop zone */
+#drop-zone {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 2px dashed var(--panel-border);
+    border-radius: 4px;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+    padding: 1rem;
+}
+
+#drop-zone:hover {
+    border-color: var(--accent);
+    color: var(--text-main);
+}
+
+#drop-zone.drag-active {
+    border-color: var(--accent);
+    color: var(--text-main);
+    background: rgba(224, 166, 62, 0.08);
+}
+
+#save-btn{
+    margin-top: 0.75rem;
+}
+
+/* Settings block (Auto tab) */
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.settings-field {
+    /* label and field on one row, like Speed on the Manual page */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.settings-field input {
+    /* compact: room for a value like "12.75" plus the up/down arrows */
+    width: 8rem;
+    flex: 0 1 8rem;
+    min-width: 0;
+    background: #14161a;
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    color: var(--text-main);
+    height: calc(var(--row-h) * 0.85);
+    padding: 0 0.4rem;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: var(--ctrl-font);
+    text-align: right;
+}
+
+.settings-field input:focus {
+    outline: none;
+    border-color: var(--accent2);
+}
+
+#auto-controls.hidden,
+#manual-controls.hidden {
+    display: none;
+}
+
+button:focus-visible,
+.btn:focus-visible,
+.axis-toggle:focus-visible {
+    outline: 2px solid var(--accent2);
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    html, body {
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: auto;
+    }
+
+    body {
+        padding: 1rem;
+    }
+
+    .app-layout {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .right-column {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+    }
+
+    #log-container {
+        height: 250px;
+        flex: none;
+    }
+}
