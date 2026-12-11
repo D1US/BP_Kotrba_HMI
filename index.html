@@ -7,49 +7,83 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
- 
+
     <div class="app-layout">
  
         <!-- LEFT: control panel -->
         <div class="control-panel">
-            <h1>Controls</h1>
-            <button id="mode-btn">Mode Manual</button>
-            <h2>Automat</h2>
-            <div class="button-row">
-                <button id="start-btn">Start</button>
-                <button id="stop-btn">Stop</button>
+            <button id="mode-btn" aria-pressed="false" disabled>Mode: --</button>
+            <div id="auto-controls">
+                <div class="button-row">
+                    <button id="start-btn" disabled>Start</button>
+                    <button id="stop-btn" disabled>Stop</button>
+                    <button id="reset-btn" disabled>Reset</button>
+                </div>
+
+                <div class="settings-section">
+                    <h2>Settings</h2>
+                    <label class="settings-field">
+                        <span class="settings-field-label">Material Thickness</span>
+                        <input type="number" id="setting-thickness" step="0.01" min="0" inputmode="decimal" disabled>
+                    </label>
+                </div>
             </div>
 
-            <h2>Manual</h2>
-            <table class="jog-table">
-                <tr>
-                    <td class="axis-label">X</td>
-                    <td class="axis-value" id="pos-x">0.000</td>
-                </tr>
-                <tr>
-                    <td><button class="jog-btn" data-axis="x" data-dir="plus">+</button></td>
-                    <td><button class="jog-btn" data-axis="x" data-dir="minus">-</button></td>
-                </tr>
-                <tr>
-                    <td class="axis-label">Y</td>
-                    <td class="axis-value" id="pos-y">0.000</td>
-                </tr>
-                <tr>
-                    <td><button class="jog-btn" data-axis="y" data-dir="plus">+</button></td>
-                    <td><button class="jog-btn" data-axis="y" data-dir="minus">-</button></td>
-                </tr>
-                <tr>
-                    <td class="axis-label">Z</td>
-                    <td class="axis-value" id="pos-z">0.000</td>
-                </tr>
-                <tr>
-                    <td><button class="jog-btn" data-axis="z" data-dir="plus">+</button></td>
-                    <td><button class="jog-btn" data-axis="z" data-dir="minus">-</button></td>
-                </tr>
-            </table>
+            <div id="manual-controls">
+                <table class="jog-table">
+                    <tr>
+                        <td><button class="axis-toggle" id="axis-toggle-x" data-axis="x">X</button></td>
+                        <td class="axis-value" id="pos-x">0.000</td>
+                    </tr>
+                    <tr class="axis-speed-row">
+                        <td class="axis-speed-label"><label for="speed-x">Speed</label></td>
+                        <td><input type="number" class="axis-speed" id="speed-x" data-axis="x" min="0" max="100" step="1" inputmode="numeric" disabled></td>
+                    </tr>
+                    <tr>
+                        <td><button class="jog-btn" data-axis="x" data-dir="plus">+</button></td>
+                        <td><button class="jog-btn" data-axis="x" data-dir="minus">-</button></td>
+                    </tr>
+                    <tr class="axis-block-end">
+                        <td><button class="axis-action-btn axis-reset" data-axis="x" data-action="reset">Reset</button></td>
+                        <td><button class="axis-action-btn axis-stop" data-axis="x" data-action="stop">Stop</button></td>
+                    </tr>
+                    <tr>
+                        <td><button class="axis-toggle" id="axis-toggle-y" data-axis="y">Y</button></td>
+                        <td class="axis-value" id="pos-y">0.000</td>
+                    </tr>
+                    <tr class="axis-speed-row">
+                        <td class="axis-speed-label"><label for="speed-y">Speed</label></td>
+                        <td><input type="number" class="axis-speed" id="speed-y" data-axis="y" min="0" max="100" step="1" inputmode="numeric" disabled></td>
+                    </tr>
+                    <tr>
+                        <td><button class="jog-btn" data-axis="y" data-dir="plus">+</button></td>
+                        <td><button class="jog-btn" data-axis="y" data-dir="minus">-</button></td>
+                    </tr>
+                    <tr class="axis-block-end">
+                        <td><button class="axis-action-btn axis-reset" data-axis="y" data-action="reset">Reset</button></td>
+                        <td><button class="axis-action-btn axis-stop" data-axis="y" data-action="stop">Stop</button></td>
+                    </tr>
+                    <tr>
+                        <td><button class="axis-toggle" id="axis-toggle-z" data-axis="z">Z</button></td>
+                        <td class="axis-value" id="pos-z">0.000</td>
+                    </tr>
+                    <tr class="axis-speed-row">
+                        <td class="axis-speed-label"><label for="speed-z">Speed</label></td>
+                        <td><input type="number" class="axis-speed" id="speed-z" data-axis="z" min="0" max="100" step="1" inputmode="numeric" disabled></td>
+                    </tr>
+                    <tr>
+                        <td><button class="jog-btn" data-axis="z" data-dir="plus">+</button></td>
+                        <td><button class="jog-btn" data-axis="z" data-dir="minus">-</button></td>
+                    </tr>
+                    <tr class="axis-block-end">
+                        <td><button class="axis-action-btn axis-reset" data-axis="z" data-action="reset">Reset</button></td>
+                        <td><button class="axis-action-btn axis-stop" data-axis="z" data-action="stop">Stop</button></td>
+                    </tr>
+                </table>
+            </div>
         </div>
  
-        <!-- RIGHT: log (2/3) + drop zone (1/3) -->
+        <!-- RIGHT: Log and Drag & Drop  -->
         <div class="right-column">
  
             <div class="panel">
